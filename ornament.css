@@ -1,0 +1,55 @@
+/* ---------- Ornament (ornament.js; Figma Section 3) ---------- */
+
+/* this page is on the warmer paper of its macet */
+html:has(body.has-ornament) { --bg: #fff9f2; }
+
+/* the header stays put, and the painting and the flowers pass over it */
+body.has-ornament .site-header { position: fixed; inset: 0 0 auto; width: 100%; z-index: 0; }
+
+.ornament { position: relative; height: calc(var(--length, 1) * 100vh); pointer-events: none; }
+.ornament-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-size: var(--type, 16px);
+}
+.ornament-stage img { max-width: none; }
+
+.orn-work { position: absolute; left: 0; top: 0; margin: 0; will-change: transform; }
+.orn-work figcaption { text-align: center; white-space: nowrap; }
+.orn-first { width: calc(739px * var(--s, 1)); }
+.orn-crop { position: relative; height: calc(846px * var(--s, 1)); overflow: hidden; }
+.orn-crop img { position: absolute; left: -.01%; top: -24.66%; width: 100.01%; height: 139.22%; }
+.orn-first figcaption { margin-top: calc(26px * var(--s, 1)); }
+.orn-last { width: calc(557px * var(--s, 1)); }
+.orn-last img { width: 100%; height: calc(886px * var(--s, 1)); object-fit: cover; }
+.orn-last figcaption { margin-top: calc(23px * var(--s, 1)); }
+
+.orn-side { position: absolute; left: 0; top: 0; will-change: transform; }
+.orn-side-left { width: calc(471px * var(--s, 1)); height: calc(547px * var(--s, 1)); }
+.orn-side-right { width: calc(369px * var(--s, 1)); height: calc(562px * var(--s, 1)); }
+
+/* the text melts away before it reaches the header */
+.orn-text-view {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--head, 76px), #000 calc(var(--head, 76px) + 74px));
+  mask-image: linear-gradient(to bottom, transparent var(--head, 76px), #000 calc(var(--head, 76px) + 74px));
+}
+.orn-text { position: absolute; top: 0; margin: 0; line-height: 3; color: rgba(0, 0, 0, .4); will-change: transform; }
+
+.orn-flowers img, .orn-flowers canvas { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+
+body.has-ornament .site-footer { position: relative; }
+
+@media (max-width: 900px) {
+  .orn-text { line-height: 1.9; }
+}
+
+/* between a phone and a wide window the menu moves closer in, or it would
+   squeeze the signature out */
+@media (min-width: 901px) and (max-width: 1280px) {
+  body.has-ornament .brand img { flex: none; width: clamp(140px, 15.5vw, 194px); }
+  body.has-ornament .nav { gap: clamp(14px, 2.2vw, 40px); margin-right: clamp(0px, 12vw - 100px, 93px); }
+}

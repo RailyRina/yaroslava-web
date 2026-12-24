@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ornament — Yaroslava Tichshenko</title>
+  <link rel="preload" href="fonts/Pliant_SemiExpanded-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Pliant_SemiExpanded-Light.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Pliant_Expanded-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ornament.css">
+  <script src="intro.js"></script>
+</head>
+<body class="has-ornament">
+  <!-- This page stands on its own: the menu is here for its looks and leads nowhere -->
+  <header class="site-header page">
+    <a class="brand">
+      <img src="images/logo.png" alt="Yaroslava" width="194" height="48">
+      <span aria-hidden="true">|</span>
+      <span>Yaroslava Tishenko Artist</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a aria-current="page">Ornament</a>
+      <a>Gallery</a>
+      <a>Portrait</a>
+      <a>About</a>
+      <a>Contact</a>
+    </nav>
+    <div class="social">
+      <a href="https://instagram.com/yaroslava.tichshenko" target="_blank" rel="noopener">Instagram</a>, <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </header>
+
+  <!-- One long scroll. ornament.js moves everything inside and adds the flowers -->
+  <main class="ornament" id="ornament">
+    <div class="ornament-stage">
+      <figure class="orn-work orn-first">
+        <div class="orn-crop"><img src="images/ornament/shefa.jpg" alt="Shefa: a young woman with long dark hair in a green dress, blue and orange flowers behind her"></div>
+        <figcaption>Shefa, Portrait, Oil on Canvas</figcaption>
+      </figure>
+
+      <div class="orn-text-view">
+        <p class="orn-text">A portrait that dissolves into a dreamlike floral landscape. Expressive brushwork and saturated blues transform the surrounding flowers into an emotional space rather than a literal setting. The figure remains calm and introspective, creating a dialogue between solitude, memory, and the quiet beauty of nature.</p>
+      </div>
+
+      <img class="orn-side orn-side-left" src="images/ornament/side-left.jpg" alt="Portrait of a woman against a patterned suzani">
+      <img class="orn-side orn-side-right" src="images/ornament/side-right.jpg" alt="Portrait of a seated man in an orange work vest">
+      <figure class="orn-work orn-last">
+        <img src="images/ornament/shefa.jpg" alt="Shefa, the whole painting">
+        <figcaption>Shefa, Portrait, Oil on Canvas</figcaption>
+      </figure>
+
+      <div class="orn-flowers" aria-hidden="true"></div>
+    </div>
+  </main>
+  <footer class="site-footer">Yaroslava Tishenko Artist</footer>
+
+  <script src="settings.js"></script>
+  <script src="pageflip.js"></script>
+  <script src="ornament.js"></script>
+</body>
+</html>
