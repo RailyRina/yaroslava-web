@@ -81,6 +81,24 @@
     throw new Error('GitHub ответил ошибкой ' + res.status);
   }
 
+  // A photo straight from a camera would take visitors a minute to load.
+  async function lighter(d) {
+    const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
+    if (bytes.length < 600000) return d;
+    const img = await createImageBitmap(new Blob([bytes]));
+    const k = Math.min(1, 2200 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * k);
+    c.height = Math.round(img.height * k);
+    const pen = c.getContext('2d');
+    pen.fillStyle = '#fff';
+    pen.fillRect(0, 0, c.width, c.height);
+    pen.imageSmoothingQuality = 'high';
+    pen.drawImage(img, 0, 0, c.width, c.height);
+    const data = c.toDataURL('image/jpeg', 0.84).split(',')[1];
+    return data.length < d.data.length ? { name: d.name.replace(IMAGE, '.jpg'), data } : d;
+  }
+
   async function freeName(name) {
     const ext = name.match(IMAGE)[0].toLowerCase();
     const stem = name.slice(0, -ext.length).replace(/[^\w.-]+/g, '-').replace(/^[.-]+/, '').slice(0, 60) || 'photo';
@@ -127,6 +145,7 @@
     },
     async 'api/upload'(d) {
       if (!IMAGE.test(d.name)) throw new Error('можно загружать только jpg, png, webp или avif');
+      d = await lighter(d);
       const name = await freeName(d.name);
       await write('images/' + name, d.data, 'Studio: photo ' + name);
       return { ok: true, src: 'images/' + name };
