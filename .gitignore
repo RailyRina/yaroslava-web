@@ -1,0 +1,7 @@
+.backups/
+*.tmp-*
+# not used by any page
+images/about.jpg
+images/p1.jpg
+images/p2.jpg
+images/p3.jpg

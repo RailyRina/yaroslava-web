@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Звук перелистывания</title>
+  <link rel="preload" href="fonts/Pliant_SemiExpanded-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Pliant_SemiExpanded-Light.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Pliant_Expanded-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- A workshop page, like the studio: not linked from the site itself. -->
+<body data-studio="1">
+  <header class="site-header page">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="Yaroslava" width="194" height="48">
+      <span aria-hidden="true">|</span>
+      <span>Yaroslava Tishenko Artist</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="studio.html">Студия</a>
+      <a href="sound.html" aria-current="page">Звук</a>
+    </nav>
+    <div class="social"><a href="index.html">На сайт</a></div>
+  </header>
+
+  <main class="page sound-page">
+    <h1 class="sound-title">Звук перелистывания</h1>
+    <p class="sound-lead">
+      Он звучит, когда посетитель переходит с одной страницы на другую.
+      Послушайте все и оставьте тот, который нравится, — выбор
+      сохранится для всего сайта. Если звук не нужен совсем, выберите «Без звука».
+    </p>
+
+    <ul class="sound-list" id="sound-list"></ul>
+
+    <p class="sound-note" id="sound-note"></p>
+  </main>
+
+  <script src="settings.js"></script>
+  <script src="pageflip.js"></script>
+  <script src="github.js"></script>
+  <script src="sound.js"></script>
+</body>
+</html>

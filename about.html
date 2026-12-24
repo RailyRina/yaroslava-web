@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Yaroslava Tichshenko</title>
+  <link rel="preload" href="fonts/Pliant_SemiExpanded-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Pliant_SemiExpanded-Light.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Pliant_Expanded-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="intro.js"></script>
+</head>
+<body class="has-about-stage">
+  <header class="site-header page">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="Yaroslava" width="194" height="48">
+      <span aria-hidden="true">|</span>
+      <span>Yaroslava Tishenko Artist</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="gallery.html">Gallery</a>
+      <a href="portrait.html">Portrait</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+    <div class="social">
+      <a href="https://instagram.com/yaroslava.tichshenko" target="_blank" rel="noopener">Instagram</a>, <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </header>
+  <main class="about about-stage page">
+    <div class="about-photo">
+      <img src="images/about-portrait.jpg" alt="Yaroslava Tichshenko seated on a wooden chair in her studio" width="952" height="1434">
+    </div>
+    <div class="about-text">
+      <div class="tabs" role="tablist" aria-label="About the artist">
+        <button type="button" role="tab" id="tab-bio" data-tab="bio" aria-controls="panel-bio" aria-selected="true">Bio</button>
+        <button type="button" role="tab" id="tab-education" data-tab="education" aria-controls="panel-education" aria-selected="false" tabindex="-1">Education</button>
+        <button type="button" role="tab" id="tab-experience" data-tab="experience" aria-controls="panel-experience" aria-selected="false" tabindex="-1">Experience</button>
+        <button type="button" role="tab" id="tab-exhibitions" data-tab="exhibitions" aria-controls="panel-exhibitions" aria-selected="false" tabindex="-1">Exhibitions</button>
+        <button type="button" role="tab" id="tab-contacts" data-tab="contacts" aria-controls="panel-contacts" aria-selected="false" tabindex="-1">Contacts</button>
+      </div>
+      <div class="about-scroll" id="about-scroll">
+        <div class="tab-stack">
+          <section class="tab-panel panel-bio is-active" role="tabpanel" id="panel-bio" aria-labelledby="tab-bio">
+            <h1 class="about-name">Yaroslava Tichshenko</h1>
+            <p>Fine Artist<br>Member of the Union of Artists of the Republic of Kazakhstan<br>Almaty, Kazakhstan</p>
+            <p class="born">Born on November 20, 1989, in Shakhtinsk, Karaganda Region, Republic of Kazakhstan</p>
+            <p class="bio">My art centers on the human figure. Working with live subjects is essential, it allows me to observe the character beneath the surface and capture subtle shifts in color and light. My practice is a deliberate fusion of two worlds: the rigorous technicality of the Soviet school of painting, rooted in disciplined draftsmanship and a profound respect for the model, and the vibrant spontaneity of Impressionism.<br>Growing up in Central Asia, I developed a natural affinity for bold palettes and regional motifs. I use thick, direct brushwork to translate this sensory environment onto the canvas. To me, painting is more than aesthetics, it’s a way to capture the raw vitality of life and beauty in all its manifestations, not necessarily conventional ones</p>
+          </section>
+          <section class="tab-panel panel-education" role="tabpanel" id="panel-education" aria-labelledby="tab-education">
+            <ul>
+              <li>2010–2016: Ilya Repin St. Petersburg Academy of Arts, Department of Easel Painting. Studied in the studios of Honored Russian Artists and Professors including Y. V. Kalyuta, I. V. Petrov, G. I. Manasherov, V. A. Mogilevtsev, among others.</li>
+              <li>2016: Graduated with honors from the Academy of Arts with a degree in Fine Arts (Painting). Degree project: a theater-themed painting titled "The Premiere".</li>
+              <li>2004–2009: Karaganda Art College, specializing in Art Education and Design.</li>
+            </ul>
+          </section>
+          <section class="tab-panel panel-experience" role="tabpanel" id="panel-experience" aria-labelledby="tab-experience">
+            <ul>
+              <li>2018: Conducted painting and drawing masterclasses in Shenzhen, China.</li>
+              <li>Currently works as an independent artist, collaborating with galleries and maintaining an active creative and teaching practice.</li>
+            </ul>
+          </section>
+          <section class="tab-panel panel-exhibitions" role="tabpanel" id="panel-exhibitions" aria-labelledby="tab-exhibitions">
+            <table>
+              <thead>
+                <tr><th>Year</th><th>Exhibition</th><th>Place</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2025</td><td>DumpGallery, Group Exhibition "When everything falls apart, I drink tea"</td><td></td></tr>
+                <tr><td>2024</td><td>Kulanshi Art Gallery, Biennale of Young Artists</td><td>Astana, Kazakhstan</td></tr>
+                <tr><td>2021</td><td>Annual Exhibition of the Royal Society of Portrait Painters (RP)</td><td>London, UK</td></tr>
+                <tr><td>2021</td><td>“View of Self” Online Exhibition, Portrait Society of America</td><td>Florida, USA</td></tr>
+                <tr><td>2020</td><td>Annual Exhibition of the Royal Society of Portrait Painters (RP)</td><td>London, UK</td></tr>
+                <tr><td>2020</td><td>Winner of the “Orken” Republican Competition, Military Historical Museum</td><td>Astana, Kazakhstan</td></tr>
+                <tr><td>2020</td><td>Japan International Watercolor Exhibition</td><td>Niigata, Japan</td></tr>
+                <tr><td>2019</td><td>“Facelook. Portrait Today” Exhibition, Artmeken Gallery</td><td>Almaty, Kazakhstan</td></tr>
+                <tr><td>2019</td><td>“1/8 (One Eighth)” Solo Apartment Exhibition, Tatiana Yan Art Studio</td><td>Almaty, Kazakhstan</td></tr>
+                <tr><td>2019</td><td>Annual Exhibition of the Union of Artists of the Republic of Kazakhstan, Kasteev State Museum of Arts</td><td>Almaty, Kazakhstan</td></tr>
+                <tr><td>2018</td><td>Solo Exhibition, Shenzhen</td><td>Guangdong Province, China</td></tr>
+                <tr><td>2018</td><td>Winner of the American Art Awards (1st Place, "Impressionism Human" category)</td><td></td></tr>
+                <tr><td>2018</td><td>“Neither Silk Nor Road” International Exhibition, Art Lane Gallery</td><td>Almaty, Kazakhstan</td></tr>
+                <tr><td>2018</td><td>“ZhasStar” Exhibition, Kasteev State Museum of Arts</td><td>Almaty, Kazakhstan</td></tr>
+                <tr><td>2016</td><td>Graduation Works Exhibition, Raphael Hall of the Academy of Arts</td><td>St. Petersburg, Russia</td></tr>
+                <tr><td>2015</td><td>“The Studio. Yuri Kalyuta and Students” Exhibition, Moscow Museum of Modern Art (MMOMA)</td><td>Moscow, Russia</td></tr>
+                <tr><td>2014</td><td>Laureate of the “Best Academic Drawings and Sketches” Exhibition, Italian Hall of the Academy of Arts</td><td>St. Petersburg, Russia</td></tr>
+                <tr><td>2012</td><td>Landscape Practice Exhibition at the Arkhip Kuindzhi Plein Air Base</td><td>Alupka, Crimea</td></tr>
+                <tr><td>2011</td><td>Summer Practice Exhibition, Academy of Arts</td><td>St. Petersburg, Russia</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="tab-panel panel-contacts" role="tabpanel" id="panel-contacts" aria-labelledby="tab-contacts">
+            <p>E-mail: <a href="mailto:istrameen@gmail.com">istrameen@gmail.com</a></p>
+            <p>Telegram: <a href="https://t.me/istrameen" target="_blank" rel="noopener">@istrameen</a></p>
+            <p>Instagram: <a href="https://instagram.com/yaroslava.tichshenko" target="_blank" rel="noopener">@yaroslava.tichshenko</a></p>
+            <p>Phone: <a href="tel:+77777582482">+7 (777) 758 24 82</a></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">Yaroslava Tishenko Artist</footer>
+  <script src="settings.js"></script>
+  <script src="pageflip.js"></script>
+  <script src="swap.js"></script>
+  <script src="about.js"></script>
+</body>
+</html>

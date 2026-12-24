@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery — Yaroslava Tichshenko</title>
+  <link rel="preload" href="fonts/Pliant_SemiExpanded-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Pliant_SemiExpanded-Light.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Pliant_Expanded-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="intro.js"></script>
+  <script>
+    // the list used to live here, as a view of this page
+    if (/[?&]view=list/.test(location.search)) location.replace('portrait.html' + location.hash);
+  </script>
+</head>
+<body>
+  <header class="site-header page">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="Yaroslava" width="194" height="48">
+      <span aria-hidden="true">|</span>
+      <span>Yaroslava Tishenko Artist</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="portrait.html">Portrait</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="social">
+      <a href="https://instagram.com/yaroslava.tichshenko" target="_blank" rel="noopener">Instagram</a>, <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </header>
+
+  <!-- The composition the artist arranged in the studio -->
+  <main class="page gallery-page">
+    <section class="gallery" id="gallery" aria-label="Selected works"></section>
+  </main>
+
+  <footer class="site-footer">Yaroslava Tishenko Artist</footer>
+  <script src="settings.js"></script>
+  <script src="pageflip.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>
