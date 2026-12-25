@@ -22,6 +22,11 @@
   const $ = s => root.querySelector(s);
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // The story is told from its beginning: a reload starts at the top, not where
+  // the page was left
+  history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+
   // ---- The timeline ------------------------------------------------------
 
   const GROWN = 1.1;      // the first flowers have grown out of the painting
