@@ -181,7 +181,8 @@
     f.el = new Image();
     f.el.alt = '';
     f.el.decoding = 'async';
-    f.el.src = 'images/ornament/' + f.img + '.png';
+    f.el.style.visibility = 'hidden';
+    f.fresh = 0;                         // 0 not here yet, 1 fully here
     if (f.behind) bed.prepend(f.el); else bed.append(f.el);
     if (f.grow) {                        // it is painted on here, stroke by stroke
       f.paint = document.createElement('canvas');
@@ -269,12 +270,15 @@
       f.el.style.height = f.box[1] + 'px';
       if (f.paint) {
         const sharp = Math.min(window.devicePixelRatio || 1, 1.5);
-        f.paint.width = Math.ceil(f.box[0] * sharp);
-        f.paint.height = Math.ceil(f.box[1] * sharp);
+        const w = Math.ceil(f.box[0] * sharp), h = Math.ceil(f.box[1] * sharp);
         f.paint.style.width = f.box[0] + 'px';
         f.paint.style.height = f.box[1] + 'px';
-        f.painted = -1;
-        prepare(f);
+        if (f.paint.width !== w || f.paint.height !== h) {   // a new size only: it costs
+          f.paint.width = w;
+          f.paint.height = h;
+          f.painted = -1;
+          if (f.loaded) prepare(f);
+        }
       }
     });
 
@@ -304,9 +308,9 @@
   // a large picture on every frame would be too slow.
   function prepare(f) {
     const turnOf = f.turnOf = (f.turnOf || 0) + 1;
-    f.el.decode().then(() => createImageBitmap(f.el, {
+    createImageBitmap(f.el, {
       resizeWidth: f.paint.width, resizeHeight: f.paint.height, resizeQuality: 'high'
-    })).then(ready => {
+    }).then(ready => {
       if (turnOf !== f.turnOf) return ready.close();   // the window has changed since
       if (f.ready) f.ready.close();
       f.ready = ready;
@@ -407,8 +411,12 @@
   }
 
   function drawFlower(f, now, dt) {
+    // it arrives after the page itself, and comes in softly if it is late
+    if (!f.loaded || (f.paint && !f.ready && !calm.matches)) return;
+    f.fresh = Math.min(1, f.fresh + dt / .8);
     const t = f.t;
     let [x, y, w, turn, o] = whereabouts(f, t);
+    o *= calm.matches ? 1 : soft(f.fresh);
     let scale = w / f.widest, bloom = 1, wetness = 1;
 
     if (f.grow) {
@@ -576,6 +584,31 @@
   main = wanted();
   FLOWERS.forEach(f => { f.t = main; });
   draw(main, 0);
+
+  // First the page and the painting, then the flowers, those of the painting
+  // before the rest, and the neighbours at the very end of the scroll last.
+  function fetchFlowers() {
+    const coming = {};
+    const load = src => coming[src] || (coming[src] = new Promise((yes, no) => {
+      const img = new Image();
+      img.onload = yes;
+      img.onerror = no;
+      img.src = src;
+    }));
+    const bring = f => {
+      const src = 'images/ornament/' + f.img + '.webp';
+      return load(src).then(() => { f.el.src = src; return f.el.decode(); }).then(() => {
+        f.loaded = true;
+        if (f.paint) prepare(f);
+        draw(main, performance.now());
+      }).catch(() => {});
+    };
+    Promise.all(FLOWERS.filter(f => f.grow).map(bring))
+      .then(() => Promise.all(FLOWERS.filter(f => !f.grow).map(bring)))
+      .then(() => sides.forEach(el => { el.src = el.dataset.src; }));
+  }
+  if (document.readyState === 'complete') fetchFlowers();
+  else window.addEventListener('load', fetchFlowers);
 
   new ResizeObserver(() => { measure(); draw(main, performance.now()); }).observe(stage);
   if (document.fonts) document.fonts.ready.then(measure);
